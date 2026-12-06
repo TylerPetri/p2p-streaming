@@ -1,0 +1,30 @@
+plugins {
+    id 'com.android.application' version '8.9.2'
+}
+
+def stunURI = providers.gradleProperty('streamStun').orElse('stun:stun.l.google.com:19302').get()
+if (!stunURI.isEmpty() && !(stunURI ==~ /stun:[A-Za-z0-9.\-]+(:[0-9]+)?/)) {
+    throw new GradleException('streamStun must be a STUN URI or empty')
+}
+
+android {
+    namespace 'dev.p2pstream'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'dev.p2pstream'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+        buildConfigField 'String', 'STUN_URI', '"' + stunURI + '"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation files('libs/stream-mobile.aar')
+}
