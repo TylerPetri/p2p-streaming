@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P2P Streaming</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header><h1>P2P Streaming</h1><p id="connection"></p></header>
+  <button id="openAnother" hidden aria-controls="join">Open another invite</button>
+  <form id="join">
+    <label>Display name <input id="name" required maxlength="40" autocomplete="nickname"></label>
+    <label>Invite link <input id="link" required placeholder="Paste a P2P Streaming link" spellcheck="false"></label>
+    <button>Open invite</button>
+  </form>
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="media" hidden>
+    <video id="video" autoplay playsinline controls hidden></video>
+    <div class="actions">
+      <button id="start" hidden>Start broadcast</button>
+      <button id="stop" hidden>Stop broadcast</button>
+      <button id="leave" hidden>Leave stream</button>
+      <button id="shareStream" hidden>Share stream</button>
+    </div>
+    <p id="viewers" hidden></p>
+  </section>
+  <section id="directory" hidden>
+    <nav aria-label="Directory">
+      <button id="showLive" aria-pressed="true">Live</button>
+      <button id="showPeople" aria-pressed="false">People</button>
+      <button id="shareNetwork">Share network</button>
+    </nav>
+    <ul id="live"></ul>
+    <ul id="people" hidden></ul>
+  </section>
+  <dialog id="share">
+    <h2 id="shareTitle"></h2>
+    <img id="qr" alt="Invite QR code">
+    <label>Invite link <input id="shareLink" readonly></label>
+    <div class="actions"><button id="copy">Copy link</button><button id="nativeShare" hidden>Share</button>
+    <form method="dialog"><button>Done</button></form></div>
+  </dialog>
+</main>
+</body>
+</html>
