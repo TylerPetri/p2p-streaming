@@ -1,4 +1,20 @@
-# P2P Streaming
+# Lantern · Live challenges across two screens
+
+A Watcher on a laptop asks a Player on a phone to **drift the bends**. The crowd weighs in. The Player can accept, pass, or stop the stream.
+
+[![Two browser views of the same Night Ride challenge. Nova proposes a drift on desktop while the phone shows Pass and Accept.](docs/lantern-night-ride.jpg)](docs/lantern.md)
+
+*One connected Watcher and 417 simulated participants. Two Chromium sessions on one Linux host, using the Night Ride demo and WebM fallback.*
+
+**[Inside the live room](docs/lantern.md)** · [Network roadmap](docs/lantern.md#working-toward-internet-playback) · [Run the public reference](#public-streaming-reference) · [Networking engine](https://github.com/TylerPetri/p2p-networking-project)
+
+I built Lantern to let someone watching a stream shape what happens next. Either device can broadcast. The Mac runs the Rust room in both directions. Switching the camera to a phone takes a QR scan, a matching code and approval on the Mac. The Watcher can chat, react and pitch challenges from the other screen.
+
+The interesting failure case is a slow viewer. The room keeps voting and chat independent of video delivery, caps each viewer’s backlog and can drop down to a fresh frame when video falls behind. [How I tested it →](docs/lantern.md#what-i-verified)
+
+Lantern’s implementation is private. The **public code below** is my earlier one-creator, one-viewer streaming project. It uses the Go SDK for discovery and signaling, with WebRTC in the browser. You can build that project here.
+
+## Public streaming reference
 
 One Android creator broadcasts camera and microphone to one Mac viewer. The creator shares a stream link or QR code. Opening a network invite shows **Live** and **People**. P2P Streaming runs its Go node on each device. The Mac viewer uses a loopback web UI in the browser, and the Android app uses the same UI in a native WebView with device permissions and the Android share sheet.
 
